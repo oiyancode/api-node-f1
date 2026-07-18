@@ -35,7 +35,7 @@ const drivers = [
 
 server.get("/teams", async(request, response) => {
     response.type("application/json").code(200);
-    return [ teams ]
+    return teams
 });
 
 server.get("/drivers", async(request, response) => {
