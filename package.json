@@ -19,7 +19,7 @@
     "typescript": "^5.4.3"
   },
   "dependencies": {
-    "@fastify/cors": "^7.0.0",
+    "@fastify/cors": "^11.3.0",
     "fastify": "^5.10.0",
     "instead": "^1.0.3"
   }

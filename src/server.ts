@@ -61,8 +61,29 @@ server.get <{Params: DriveParams}>
     }
 });
 
-const port = parseInt(process.env.PORT || "3333");
+server.get <{Params: DriveParams}>
+    ("/teams/:id", async (request, response)=>{
+    const id = parseInt(request.params.id);
+    const team = teams.find( t => t.id === id );
 
-server.listen({ port }, () => {
-    console.log("Server init")
+    if (!team) {
+    response.type("application/json").code(404);
+    return { message:"Team Not Found"};
+    } else {
+    response.type("application/json").code(200);
+    return { team };
+    }
 });
+
+const start = async () => {
+    try {
+        const port = parseInt(process.env.PORT || "3333");
+        await server.listen({ port, host: "0.0.0.0" });
+        console.log("Server init");
+    } catch (err) {
+        server.log.error(err);
+        process.exit(1);
+    }
+};
+
+start();

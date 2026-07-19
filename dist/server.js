@@ -75,7 +75,7 @@ var drivers = [
 ];
 server.get("/teams", (request, response) => __async(exports, null, function* () {
   response.type("application/json").code(200);
-  return [teams];
+  return teams;
 }));
 server.get("/drivers", (request, response) => __async(exports, null, function* () {
   response.type("application/json").code(200);
@@ -92,7 +92,25 @@ server.get("/drivers/:id", (request, response) => __async(exports, null, functio
     return { driver };
   }
 }));
-var port = parseInt(process.env.PORT || "3333");
-server.listen({ port }, () => {
-  console.log("Server init");
+server.get("/teams/:id", (request, response) => __async(exports, null, function* () {
+  const id = parseInt(request.params.id);
+  const team = teams.find((t) => t.id === id);
+  if (!team) {
+    response.type("application/json").code(404);
+    return { message: "Team Not Found" };
+  } else {
+    response.type("application/json").code(200);
+    return { team };
+  }
+}));
+var start = () => __async(exports, null, function* () {
+  try {
+    const port = parseInt(process.env.PORT || "3333");
+    yield server.listen({ port, host: "0.0.0.0" });
+    console.log("Server init");
+  } catch (err) {
+    server.log.error(err);
+    process.exit(1);
+  }
 });
+start();

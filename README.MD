@@ -37,14 +37,14 @@ A API inclui o piloto brasileiro **Gabriel Bortoleto**, que compete pela equipe 
 ### 📦 Dependências
 
 - **[Fastify](https://www.fastify.io/)** (v5.10) - Framework web rápido e eficiente para Node.js
-- **[@fastify/cors](https://github.com/fastify/fastify-cors)** (v7.0) - Plugin de CORS para Fastify
+- **[@fastify/cors](https://github.com/fastify/fastify-cors)** (v11.3) - Plugin de CORS para Fastify
 - **[TypeScript](https://www.typescriptlang.org/)** (v5.4) - Superset JavaScript para desenvolvimento em escala
 - **[tsx](https://www.npmjs.com/package/tsx)** - Execução de TypeScript no Node.js
 - **[tsup](https://www.npmjs.com/package/tsup)** - Bundler TypeScript baseado em esbuild
 
 ### 📄 Arquivos de Configuração
 
-- `.gitignore` - Ignora pastas como `node_modules`
+- `.gitignore` - Ignora pastas como `node_modules`, `dist/` e `.env`
 - `.env` - Variáveis de ambiente (porta do servidor)
 - `tsconfig.json` - Configurações do TypeScript
 
@@ -63,20 +63,19 @@ O projeto começou a partir de um [boilerplate TypeScript](https://github.com/fe
 ### 2. Instalação do Fastify e CORS
 
 ```bash
-npm install fastify @fastify/cors@7.0.0
+npm install fastify @fastify/cors
 ```
-
-> **Nota:** Foi utilizada a versão `@fastify/cors@7.0.0` conforme recomendação do autor do pacote.
 
 O **Fastify** foi escolhido como framework web por sua performance superior e baixa sobrecarga em comparação com outras opções como Express. O **CORS** foi adicionado para permitir que a API seja consumida por aplicações front-end de diferentes origens.
 
 ### 3. Criação dos Endpoints
 
-Foram criados **3 endpoints** principais:
+Foram criados **4 endpoints** principais:
 
 | Método | Rota | Descrição |
 |--------|------|-----------|
 | `GET` | `/teams` | Retorna todos os times da temporada 2026 |
+| `GET` | `/teams/:id` | Retorna um time específico pelo ID |
 | `GET` | `/drivers` | Retorna todos os pilotos da temporada 2026 |
 | `GET` | `/drivers/:id` | Retorna um piloto específico pelo ID |
 
@@ -178,6 +177,26 @@ GET http://localhost:3333/drivers
     { "id": 10, "name": "Gabriel Bortoleto", "team": "Audi" }
   ]
 ]
+```
+
+### Buscar time por ID
+
+```http
+GET http://localhost:3333/teams/1
+```
+
+**Resposta (200):**
+```json
+{
+  "team": { "id": 1, "name": "Red Bull Racing", "base": "Milton Keynes, United Kingdom" }
+}
+```
+
+**Resposta (404) - Time não encontrado:**
+```json
+{
+  "message": "Team Not Found"
+}
 ```
 
 ### Buscar piloto por ID
